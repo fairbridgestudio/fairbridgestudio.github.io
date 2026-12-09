@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairBridge Studio LLC — Independent Mobile Software Studio</title>
+  <meta name="description" content="FairBridge Studio LLC builds private, local-first mobile applications for Android and iOS, including NourishCue and NeuralDub." />
+  <style>
+    :root {
+      --bg: #F8F7F2;
+      --surface: #FFFFFF;
+      --primary: #1E3A2F;
+      --accent: #10B981;
+      --sage: #E8F0EA;
+      --text: #1A2421;
+      --muted: #52635D;
+      --border: #DCE5DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .hero {
+      padding: 72px 0 56px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--sage);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      margin-left: 12px;
+    }
+    section { padding: 48px 0; }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--sage);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+    .card ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .card li {
+      font-size: 0.92rem;
+      color: var(--text);
+      padding: 4px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .card li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .card-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+    .principles {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .principles h4 {
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+    .principles p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 48px;
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        FairBridge Studio LLC
+      </div>
+      <nav class="nav-links">
+        <a href="#apps">Applications</a>
+        <a href="#principles">Privacy &amp; Approach</a>
+        <a href="https://fairbridgestudio.github.io/nourishcue-legal/">Privacy Policy</a>
+        <a href="mailto:support@fairbridgestudio.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Independent Software Studio • Florida, USA</span>
+      <h1>Practical, local-first mobile apps built for everyday clarity.</h1>
+      <p>
+        FairBridge Studio LLC designs and publishes consumer mobile software for Android and iOS—combining fast on-device intelligence, zero ad clutter, and strict respect for user privacy.
+      </p>
+      <a href="#apps" class="btn">Explore Our Apps</a>
+      <a href="https://fairbridgestudio.github.io/nourishcue-legal/" class="btn btn-secondary">Privacy &amp; Legal</a>
+    </section>
+
+    <section id="apps">
+      <h2>Our Applications</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="card-badge">Android &amp; Wear OS • Launching Soon</span>
+            <h3>NourishCue™</h3>
+            <p>
+              A calm, local-first meal cost, grocery budgeting, and mindful nutrition companion—without banner ads or calorie-counting guilt.
+            </p>
+            <ul>
+              <li>Web recipe URL import with real cost-per-serving math</li>
+              <li>1-tap Smart Swaps &amp; cheapest-store shopping lists</li>
+              <li>Free barcode scanning with Protein &amp; Fiber focus</li>
+              <li>30-second Pre-Bite CBT check-ins &amp; sleep soundscapes</li>
+            </ul>
+          </div>
+          <a class="card-link" href="https://fairbridgestudio.github.io/nourishcue-legal/">View NourishCue Privacy Policy &rarr;</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-badge">Android &amp; iOS • In Development</span>
+            <h3>NeuralDub™</h3>
+            <p>
+              Real-time, low-latency audio translation engineered to help listeners understand spoken media naturally while preserving original audio clarity.
+            </p>
+            <ul>
+              <li>On-device acoustic processing &amp; adaptive voice alignment</li>
+              <li>Designed for headphones and everyday media listening</li>
+              <li>Privacy-focused architecture with local execution</li>
+            </ul>
+          </div>
+          <a class="card-link" href="mailto:support@fairbridgestudio.com">Request Early Access Info &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="principles">
+      <h2>How We Build</h2>
+      <div class="principles">
+        <div>
+          <h4>Local-First Privacy</h4>
+          <p>User recipes, grocery prices, and personal check-ins stay encrypted on the user's device—never harvested or sold to data brokers.</p>
+        </div>
+        <div>
+          <h4>Zero Ad Clutter</h4>
+          <p>Our software is funded transparently by optional Pro subscriptions rather than intrusive ad networks or paywalled basic utilities.</p>
+        </div>
+        <div>
+          <h4>Everyday Utility</h4>
+          <p>We focus on measurable real-world outcomes—lowering weekly grocery bills and removing language friction.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>FairBridge Studio LLC</strong> • Registered in Florida, USA (Doc #L26000602340)<br />
+        Contact: <a href="mailto:support@fairbridgestudio.com">support@fairbridgestudio.com</a>
+      </div>
+      <div>
+        <a href="https://fairbridgestudio.github.io/nourishcue-legal/">NourishCue Privacy Policy &amp; Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
